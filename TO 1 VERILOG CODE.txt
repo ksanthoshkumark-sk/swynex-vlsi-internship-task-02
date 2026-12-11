@@ -1,0 +1,28 @@
+Verilog code
+
+module digital_controller(
+    input wire reset, enable, input_a, input_b,
+    output wire output_y
+);
+assign output_y = ~reset & enable & input_a & input_b;
+endmodule
+
+TEST BENCH
+
+module tb_T01;
+reg reset, enable, input_a, input_b;
+wire output_y;
+
+digital_controller uut(reset, enable, input_a, input_b, output_y);
+
+initial begin
+    $dumpfile("T01.vcd");
+    $dumpvars(0, tb_T01);
+
+    reset=0; enable=1; input_a=1; input_b=1;
+    #10;
+    $display("T01 Expected=1 Observed=%b", output_y);
+
+    $finish;
+end
+endmodule
